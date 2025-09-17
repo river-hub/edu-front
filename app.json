@@ -20,6 +20,8 @@
         "pages/user/need-detail/need-detail"
     ],
     "window": {
+
+
         "backgroundTextStyle": "light",
         "navigationBarBackgroundColor": "#fff",
         "navigationBarTitleText": "学习",
