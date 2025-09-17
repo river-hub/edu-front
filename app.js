@@ -14,6 +14,8 @@ App({
       // 检查本地存储中是否有登录信息
       const isAdmin = wx.getStorageSync('isAdmin');
       const adminInfo = wx.getStorageSync('adminInfo');
+
+
       
       if (isAdmin && adminInfo) {
           // 如果有登录信息，恢复登录状态
