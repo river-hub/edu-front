@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="header">
+    <text class="cancel" bindtap="onCancel">取消</text>
+    <text class="publish" bindtap="onPublish" style="{{canPublish ? '' : 'opacity:0.6'}}">发布</text>
+  </view>
+  <textarea class="input-area" maxlength="200" placeholder="请输入信息" placeholder-class="input-placeholder" value="{{content}}" bindinput="onInput" cursor-color="rgb(153,146,146)"/>
+  <view class="img-list">
+    <block wx:for="{{images}}" wx:key="index">
+      <view class="img-wrapper">
+        <image class="img" src="{{item}}" mode="aspectFill" bindtap="onPreviewImage" data-index="{{index}}"/>
+        <view class="img-delete" bindtap="onDeleteImage" data-index="{{index}}">×</view>
+      </view>
+    </block>
+    <view wx:if="{{images.length < 3}}" class="img-add" bindtap="chooseImage">
+      <text class="plus">+</text>
+    </view>
+  </view>
+  <view class="count">{{content.length}}/200</view>
+
+  <picker bindchange="bindPickerChange"  range="{{types}}" range-key="name">
+          <view class="picker">
+            选择类别：{{selectedType.name}}
+           </view>
+ </picker>
+</view>

@@ -1,0 +1,71 @@
+<!--pages/user/need/need.wxml-->
+<view class="choice_container">
+      <!-- <picker range="{{types}}" value="{{type}}" bindchange="pickerChange">
+        <view>{{types[type]}} ></view>
+      </picker> -->
+      <view class="child {{selectedIndex==index?'child_action':''}}" data-index="{{index}}"  bind:tap="pickerChange"  wx:for="{{types}}" wx:key="index"  >
+        <image style="height: 8vw;width: 8vw;"  src="{{item.image}}" mode="aspectFill" />
+        <view >{{item.name}}</view>
+      </view>
+</view>
+
+<view class="container">
+  <block wx:for="{{list}}" wx:key="id" wx:for-index="itemIndex">
+    <view class="list-item" catchtap="trackDetail" data-item-index="{{itemIndex}}">
+      <view class="header">
+        <image class="avatar" src="{{baseUrl+'/'+item.userImage }}"></image>
+        <view class="header-info">
+          <text class="nickname">{{item.userName}}</text>
+          <text class="time">{{item.displayTime}}</text>
+        </view>
+      </view>
+      <view class="content">
+        <text>{{item.note}}</text>
+      </view>
+      <view class="images" wx:if="{{item.images && item.images.length > 0}}">
+        <image class="item-image"
+               wx:for="{{item.images}}"
+               wx:for-item="image"
+               wx:key="{{index}}"
+               src="{{baseUrl+'/'+image}}"
+               mode="aspectFill"
+               catchtap="onPreviewImage"
+               data-src="{{baseUrl+'/'+image}}"
+               data-image-index="{{index}}"
+               data-item-index="{{itemIndex}}"
+               ></image>
+      </view>
+      <!-- 操作栏：点赞、评论、分享 -->
+      <view class="actions">
+        <!-- 点赞 -->
+        <view class="action-item" catchtap="onLikeTap" data-item-index="{{itemIndex}}">
+          <image class="like-icon" src="{{item.currentUserLike ? '/images/like-red.png' : '/images/like.png'}}" />
+          <text class="action-text">{{item.likeCount>0?' '+item.likeCount:''}}</text>
+        </view>
+        <!-- 评论 -->
+        <view class="action-item" catchtap="trackDetail" data-item-index="{{itemIndex}}">
+          <image class="comment-icon" src="/images/comment.png" />
+          <text class="action-text">{{item.commentCount>0?' '+item.commentCount:''}}</text>
+        </view>
+
+          <!---
+     
+       
+          <view class="action-item" catchtap="onPrivateTap" data-item-index="{{itemIndex}}">
+          <image class="comment-icon" src="/images/private.png" />
+          <text class="action-text">私聊</text>
+        </view>
+      
+        
+        <button class="action-item share-btn" open-type="share" data-item-index="{{itemIndex}}" bindtap="onShareTap">
+          <image class="share-icon" src="/images/share.png" />
+          <text class="action-text">分享</text>
+        </button>
+        -->
+      </view>
+    </view>
+  </block>
+  <!-- 没有更多数据时显示 -->
+  <view wx:if="{{noMoreData}}" class="no-more-data">到底了~</view>
+  
+</view>

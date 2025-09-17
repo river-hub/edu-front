@@ -1,0 +1,14 @@
+<!--pages/admin/issue-view/issue-view.wxml-->
+<view class="container">
+  <view class="title">请选择查看</view>
+  <view class="row">
+    <view class="block" bindtap="goToGoodsView">
+      <image class="block-image" src="/images/发布的商品.png" mode="aspectFit"></image>
+      <text class="block-text">发布的商品</text>
+    </view>
+    <view class="block" bindtap="goToNeedView">
+      <image class="block-image" src="/images/发布的需求.png" mode="aspectFit"></image>
+      <text class="block-text">发布的需求</text>
+    </view>
+  </view>
+</view>

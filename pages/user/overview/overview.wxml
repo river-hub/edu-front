@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <text class="title">崤函中药材联盟</text>
+    <text class="subtitle">三门峡市中药材学会</text>
+  </view>
+
+  <view class="content"> 
+    <view class="banner-image">
+      <image src="/images/三门峡中药材协会.png" mode="aspectFill"></image>
+    </view>
+
+    <text class="description">由三门峡市中药材种植与加工企业会员及市属研究院、高校个人会员组成，隶属河南省老科协行政管理。学会媒体为《崤函中药》微信公众号。</text>
+
+    <view class="contact-info">
+      <view class="info-item">
+        <text class="label">学会法人地址：</text>
+        <text class="value">河南省三门峡市湖滨区前进街道和平西路华创国际54号楼113号</text>
+      </view>
+
+      <view class="info-item">
+        <text class="label">联系人：</text>
+        <text class="value">卢选锋</text>
+      </view>
+
+      <view class="info-item">
+        <text class="label">联系电话：</text>
+        <text class="value">13030386688</text>
+      </view>
+    </view>
+  </view>
+</view>

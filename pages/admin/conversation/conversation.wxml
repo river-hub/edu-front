@@ -1,0 +1,56 @@
+<!--pages/admin/conversation/conversation.wxml-->
+
+
+<view class="chat-container">
+    <view class="list-item">
+      <view class="header">
+        <image class="avatar" src="{{baseUrl+'/'+product.image}}"></image>
+        <view class="header-info">
+          <text class="nickname">{{product.name}}</text>
+          <text class="time">{{product.updateTime}}</text>
+        </view>
+      </view>
+      <view class="content">
+        <text>{{product.note}}</text>
+      </view>
+      <view class="images" wx:if="{{product.images && product.images.length > 0}}">
+        <image class="item-image"
+               wx:for="{{product.images}}"
+               wx:for-item="image"
+               wx:key="{{index}}"
+               src="{{baseUrl+'/'+image}}"
+               mode="aspectFill"
+               catchtap="onPreviewImage"
+               data-src="{{image}}"
+               data-image-index="{{index}}"
+               data-item-index="{{itemIndex}}"
+               ></image>
+      </view>
+    </view>
+	<scroll-view scroll-y class="message-list" scroll-top="{{scrollTop}}">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="time-container" wx:if="{{item.showTime}}">
+          <text class="message-time">{{item.formattedTime}}</text>
+      </view>
+      <view class="message {{item.isMyMessage ? 'my-message' : 'other-message'}}">
+          <block wx:if="{{item.isMyMessage}}">
+              <view class="content">{{item.content}}</view>
+              <image class="avatar" src="{{item.senderAvatar}}" mode="aspectFill" wx:if="{{item.senderAvatar}}"></image>
+          </block>
+          <block wx:else>
+              <image class="avatar" src="{{item.senderAvatar}}" mode="aspectFill" wx:if="{{item.senderAvatar}}"></image>
+              <view class="content">{{item.content}}</view>
+          </block>
+      </view>
+      <view class="status {{item.isMyMessage ? 'my-status' : 'other-status'}}" wx:if="{{item.isRead !== undefined}}">
+          <text wx:if="{{item.isRead === true}}">已读</text>
+          <text wx:elif="{{item.isRead === false}}">未读</text>
+      </view>
+    </block>
+  </scroll-view>
+  
+  <view class="input-area">
+    <input value="{{inputValue}}"  bindinput="onInput"  placeholder="输入消息..." />
+    <button bindtap="sendMessage">发送</button>
+  </view>
+</view>

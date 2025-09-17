@@ -1,0 +1,141 @@
+<!--pages/admin/issue-need-view/issue-need-view.wxml-->
+<view class="container">
+  <block wx:for="{{needList}}" wx:key="id" wx:for-index="itemIndex">
+    <view class="list-item">
+  
+      <view class="content">
+        <text>{{item.note}}</text>
+      </view>
+      <view>
+         <text class="time">{{item.updateTime}}</text>
+        </view>
+      <view class="images" wx:if="{{item.images && item.images.length > 0}}">
+        <image class="item-image"
+               wx:for="{{item.images}}"
+               wx:for-item="image"
+               wx:key="{{index}}"
+               src="{{baseUrl+'/'+image}}"
+               mode="aspectFill"
+               catchtap="onPreviewImage"
+               data-src="{{image}}"
+               data-image-index="{{index}}"
+               data-item-index="{{itemIndex}}"
+               ></image>
+      </view>
+      <!-- 操作栏：点赞、评论、分享 -->
+      <view class="actions">
+        <!-- 点赞 -->
+        <view class="action-item" catchtap="onLikeTap" data-item-index="{{itemIndex}}">
+          <image class="like-icon" src="{{item.currentUserLike ? '/images/like-red.png' : '/images/like.png'}}" />
+          <text class="action-text">{{item.likeCount}}</text>
+        </view>
+        <!-- 评论 -->
+        <view class="action-item" catchtap="onCommentTap" data-item-index="{{itemIndex}}">
+          <image class="comment-icon" src="/images/comment.png" />
+          <text class="action-text">{{item.commentCount}}</text>
+        </view>
+    
+        <!-- 分享 -->
+        <button class="action-item share-btn" open-type="share" bindtap="onShareTap" data-item-index="{{itemIndex}}">
+          <image class="share-icon" src="/images/share.png" />
+          <text class="action-text">分享</text>
+        </button>
+      
+        <view class="action-item" catchtap="onDeleteTap" data-item-index="{{itemIndex}}">
+          <image class="share-icon" src="/images/delete.png" />
+          <text class="action-text">删除</text>
+        </view>
+
+      </view>
+    </view>
+  </block>
+  <!-- 没有更多数据时显示 -->
+  <view wx:if="{{noMoreData}}" class="no-more-data">到底了~</view>
+
+  <!-- 评论弹窗 -->
+  <view class="comment-modal" wx:if="{{showCommentModal}}">
+    <view class="comment-header">
+      <text>评论</text>
+      <image class="close-icon" src="/images/close.png" catchtap="closeCommentModal"/>
+    </view>
+    <view class="comment-list">
+      <block wx:if="{{commentList.length === 0}}">
+        <view class="no-comment-tip">暂无评论</view>
+      </block>
+      <block wx:else>
+        <block wx:for="{{commentList}}" wx:key="id" wx:for-item="item">
+          <view class="comment-item" style="display:flex;align-items:flex-start;" catchlongpress="onCommentLongPress" data-comment-id="{{item.id}}" data-userid="{{item.userId}}" data-isreply="{{false}}">
+            <image class="comment-avatar" src="{{baseUrl+'/'+item.userImage}}" />
+            <view style="flex:1;">
+              <view style="display:flex;align-items:center;">
+                <text class="comment-user">{{item.userName}}</text>
+                <text class="comment-time">{{item.createTime}}</text>
+              </view>
+              <text class="comment-content">{{item.content}}</text>
+              <!-- 回复按钮 -->
+              <view>
+                <text class="reply-btn" style="color:#007aff;font-size:24rpx;" catchtap="onReplyTap" data-comment-id="{{item.id}}">回复</text>
+              </view>
+              <!-- 回复列表（第二层）-->
+              <block wx:if="{{item.replies && item.replies.length > 0}}">
+                <view class="reply-list">
+                  <block wx:for="{{item.replies}}" wx:key="id" wx:for-item="reply">
+                    <view class="reply-item" style="display:flex;align-items:flex-start;margin-top:10rpx;" catchlongpress="onCommentLongPress" data-comment-id="{{reply.id}}" data-userid="{{reply.userId}}" data-isreply="{{true}}">
+                      <image class="comment-avatar" src="{{baseUrl+'/'+reply.userImage}}" />
+                      <view style="flex:1;">
+                        <view style="display:flex;align-items:center;">
+                          <text class="comment-user">{{reply.userName}}</text>
+                          <text class="comment-time">{{reply.createTime}}</text>
+                        </view>
+                        <text class="comment-content">{{reply.content}}</text>
+                        <!-- 第二层回复按钮 -->
+                        <view>
+                          <text class="reply-btn" style="color:#007aff;font-size:22rpx;" catchtap="onReplyTap" data-comment-id="{{reply.id}}">回复</text>
+                        </view>
+                        <!-- 第三层：回复的回复，仅展示内容 -->
+                        <block wx:if="{{reply.replies && reply.replies.length > 0}}">
+                          <view class="reply-list-third">
+                            <block wx:for="{{reply.replies}}" wx:key="id" wx:for-item="subreply">
+                              <view class="reply-item-third" style="display:flex;align-items:flex-start;margin-top:8rpx;" catchlongpress="onCommentLongPress" data-comment-id="{{subreply.id}}" data-userid="{{subreply.userId}}" data-isreply="{{true}}">
+                                <image class="comment-avatar" src="{{baseUrl+'/'+subreply.userImage }}" />
+                                <view style="flex:1;">
+                                  <view style="display:flex;align-items:center;">
+                                    <text class="comment-user">{{subreply.userName}}</text>
+                                    <text class="comment-time">{{subreply.createTime}}</text>
+                                  </view>
+                                  <text class="comment-content">{{subreply.content}}</text>
+                                </view>
+                              </view>
+                            </block>
+                          </view>
+                        </block>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+    <!-- 快捷评论/表情包区域
+    <view class="quick-comment-bar" style="position:fixed;left:0;right:0;z-index:2001;bottom:{{keyboardHeight+100}}rpx;">
+      <block wx:for="{{quickComments}}" wx:key="text">
+        <view class="quick-comment-item" catchtap="onQuickCommentTap" data-text="{{item.text}}">{{item.text}}</view>
+      </block>
+    </view>
+     -->
+    <!-- 主评论输入框，始终固定在底部 -->
+    <view class="comment-input-bar main-comment-bar" style="position:fixed;left:0;right:0;z-index:2002;bottom:{{keyboardHeight}}rpx;background:#fff;">
+      <input class="comment-input" placeholder="期待你的精彩点评" value="{{commentInput}}" bindinput="onCommentInput" focus="{{commentInputFocus}}" bindfocus="onCommentFocus" bindblur="onCommentBlur" confirm-type="send" bindconfirm="onCommentConfirm" />
+    </view>
+    <!-- 回复弹窗（悬浮，独立于主评论输入框） -->
+    <view wx:if="{{showReplyModal}}">
+      <view class="reply-modal-mask" catchtap="closeReplyModal"></view>
+      <view class="comment-input-bar reply-modal-bar-fix" style="position:fixed;left:0;right:0;z-index:3000;bottom:{{keyboardHeight}}rpx;background:#fff;">
+        <input class="comment-input" placeholder="回复{{replyToUserName}}" value="{{replyInput}}" bindinput="onReplyInput" focus="{{replyInputFocus}}" bindfocus="onReplyFocus" bindblur="onReplyBlur" confirm-type="send" bindconfirm="onReplyConfirm" />
+      </view>
+    </view>
+  </view>
+  </view>

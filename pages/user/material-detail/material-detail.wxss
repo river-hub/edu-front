@@ -1,0 +1,200 @@
+.container {
+  padding: 20rpx;
+  width: 100%;
+  background-color: rgb(238, 238, 238);
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20rpx;
+  background-color: rgb(238, 238, 238);
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.content {
+  background-color: rgb(238, 238, 238);
+  border-radius: 12rpx;
+  width: 90%;
+  padding: 20rpx;
+}
+
+.basic-info {
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.info-row {
+  margin-bottom: 20rpx;
+  padding: 15rpx;
+  background-color: #fff;
+  border-radius: 6rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  color: #666;
+}
+
+.media-section {
+  margin: 30rpx 0;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.swiper {
+  width: 100%;
+  height: 400rpx;
+  margin-top: 20rpx;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+}
+
+.video-section {
+  margin-top: 30rpx;
+  text-align: center;
+}
+
+.video-btn {
+  display: inline-block;
+  padding: 16rpx 40rpx;
+  background: linear-gradient(to right, #7bb7ed, #4a9ced);
+  border-radius: 30rpx;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(74, 156, 237, 0.3);
+}
+
+/* 无视频时的按钮样式 */
+.video-btn[bindtap=""] {
+  background: linear-gradient(to right, #cccccc, #999999);
+  box-shadow: 0 4rpx 12rpx rgba(153, 153, 153, 0.3);
+  cursor: not-allowed;
+}
+
+.video-text {
+  color: #fff;
+  font-size: 28rpx;
+}
+.message{
+  background-color: linear-gradient(to right, #cccccc, #999999);
+  color:red
+}
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.video-container {
+  width: 90%;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  position: relative;
+}
+
+.video-container video {
+  width: 100%;
+}
+
+.close-btn {
+  position: absolute;
+  top: -60rpx;
+  right: 0;
+  color: #fff;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.info-section {
+  margin: 30rpx 0;
+}
+
+.info-group {
+  margin-bottom: 40rpx;
+  background-color: #fff;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.group-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+  border-bottom: 2rpx solid #eee;
+  padding-bottom: 10rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 15rpx;
+  line-height: 1.6;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  min-width: 160rpx;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.contact {
+  margin-top: 40rpx;
+  text-align: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.contact-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.contact-label {
+  font-size: 28rpx;
+  color: #666;
+} 

@@ -1,0 +1,121 @@
+<!--pages/admin/medical-add/medical-add.wxml-->
+<view class="container">
+  <form bindsubmit="handleSubmit">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">物品名称：</text>
+        <input class="input" name="name" placeholder="请输入物品名称" value="{{formData.name}}" bindinput="handleInput" data-field="name"/>
+      </view>
+      <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">类型：</text>
+        <picker bindchange="bindPickerChange" value="{{index}}" range="{{types}}">
+        <view class="picker">
+          当前选择：{{types[index]}}
+        </view>
+  </picker>
+      </view>
+      <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">价格：</text>
+        <input class="input" name="price" placeholder="请输入价格" value="{{formData.price}}" bindinput="handleInput" data-field="price"/>
+      </view>
+
+    <view class="form-item">
+        <text class="required"> </text>
+        <text class="label">备注：</text>
+        <textarea type="text" class="inputText" name="note" placeholder="请输入备注" value="{{formData.note}}" bindinput="handleInput" data-field="note"></textarea>
+    </view>
+    <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">位置：</text>
+        <text class="text">{{formData.address}}</text>
+      </view>
+      <!-- <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">种子来源：</text>
+        <input class="input" name="seedsSource" placeholder="请输入种子来源（汉字）" value="{{formData.seedsSource}}" bindinput="handleInput" data-field="seedsSource"/>
+      </view> -->
+      <!-- <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">种植时间：</text>
+        <picker mode="date" value="{{formData.plantTime}}" bindchange="handleDateChange" data-field="plantTime">
+          <view class="picker">{{formData.plantTime || '请选择种植时间'}}</view>
+        </picker>
+      </view> -->
+      <!-- <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">种植面积：</text>
+        <input class="input" type="digit" name="plantArea" placeholder="请输入种植面积（正整数）" value="{{formData.plantArea}}" bindinput="handleInput" data-field="plantArea"/>
+        <text class="unit">亩</text>
+      </view> -->
+      <!-- <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">收获时间：</text>
+        <picker mode="date" value="{{formData.harvestTime}}" bindchange="handleDateChange" data-field="harvestTime">
+          <view class="picker">{{formData.harvestTime || '请选择收获时间'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="required">*</text>
+        <text class="label">入库时间：</text>
+        <picker mode="date" value="{{formData.storageTime}}" bindchange="handleDateChange" data-field="storageTime">
+          <view class="picker">{{formData.storageTime || '请选择入库时间'}}</view>
+        </picker>
+      </view> -->
+
+
+    </view>
+
+    <!-- 主图上传 -->
+    <view class="form-section">
+      <view class="section-title">
+        <text class="required">*</text>
+        <text>封面上传</text>
+      </view>
+      <view class="upload-area" bindtap="handleUploadMainImage" wx:if="{{!mainImage}}">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">点击上传封面</text>
+      </view>
+      <view class="image-preview" wx:else>
+        <image src="{{mainImage}}" mode="aspectFit" class="preview-image"/>
+        <view class="delete-btn" catchtap="handleDeleteMainImage">×</view>
+      </view>
+    </view>
+
+    <!-- 副图上传 -->
+    <view class="form-section">
+      <view class="section-title">副图上传（最多4张）</view>
+      <view class="sub-images-container">
+        <view class="sub-image-item" wx:for="{{subImages}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" class="sub-image"/>
+          <view class="delete-btn" catchtap="handleDeleteSubImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="upload-area small" bindtap="handleUploadSubImage" wx:if="{{subImages.length < 4}}">
+          <text class="upload-icon">+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 视频上传 -->
+    <view class="form-section">
+      <view class="section-title">视频上传（可选）</view>
+      <view class="upload-area" bindtap="handleUploadVideo" wx:if="{{!videoPath}}">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">点击上传视频</text>
+      </view>
+      <view class="video-preview" wx:else>
+        <video src="{{videoPath}}" class="preview-video"></video>
+        <view class="delete-btn" catchtap="handleDeleteVideo">×</view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="submit-btn" form-type="submit">保存</button>
+    </view>
+  </form>
+</view>

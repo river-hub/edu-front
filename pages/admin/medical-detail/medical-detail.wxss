@@ -1,0 +1,379 @@
+/* pages/admin/medical-detail/medical-detail.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 统一卡片样式 */
+.info-section,
+.image-section,
+.sub-image-section,
+.video-section,
+.action-buttons {
+  background: #fff;
+  width: 690rpx;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 基本信息部分 */
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  line-height: 1.6;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  color: #666;
+  width: 200rpx;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  flex: 1;
+  color: #333;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+}
+
+/* 主图部分 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 10px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.main-image-container {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f8f8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 主图编辑按钮 */
+.edit-main-image-btn {
+  position: absolute;
+  right: 20rpx;
+  bottom: 20rpx;
+  font-size: 26rpx;
+  color: #4CAF50;
+  padding: 6rpx 20rpx;
+  border: 1px solid #4CAF50;
+  border-radius: 24rpx;
+  background: #fff;
+  z-index: 1;
+}
+
+/* 副图部分 */
+.sub-image-section {
+  margin-top: 30rpx;
+}
+
+.sub-images-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-top: 20rpx;
+}
+
+.sub-images-container {
+  display: inline-flex;
+  padding: 10rpx;
+  gap: 30rpx;
+}
+
+.sub-image-wrapper {
+  position: relative;
+  width: 240rpx;
+  height: 240rpx;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.sub-image {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 8rpx;
+  object-fit: cover;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 副图编辑按钮 */
+.edit-sub-images-btn {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #4CAF50;
+  padding: 6rpx 20rpx;
+  border: 1px solid #4CAF50;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
+  background: #fff;
+}
+
+/* 视频部分 */
+.video-preview {
+  width: 100%;
+  height: 350rpx;
+  background: #f8f8f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8rpx;
+}
+
+.video-placeholder {
+  color: #666;
+  font-size: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.play-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23666'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* 视频模态框 */
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.video-container .video {
+  width: 100%;
+  height: 100%;
+}
+
+.close-btn {
+  position: absolute;
+  right: 30rpx;
+  top: 30rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 12rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrcode-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.delete-btn {
+  background-color: #ff4d4f;
+  color: white;
+}
+
+/* 二维码弹窗样式 */
+.qrcode-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.qrcode-container {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  width: 600rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qrcode-image {
+  width: 400rpx;
+  height: 400rpx;
+  margin: 20rpx 0;
+}
+
+.qrcode-tip {
+  color: #666;
+  font-size: 24rpx;
+  margin: 20rpx 0;
+}
+
+.close-btn {
+  margin-top: 20rpx;
+  padding: 10rpx 30rpx;
+  border: 1px solid #ddd;
+  border-radius: 30rpx;
+  color: #666;
+  font-size: 26rpx;
+}
+
+.no-image {
+  color: #999;
+  font-size: 14px;
+}
+
+.delete-icon {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  z-index: 2;
+}
+
+.add-image-btn {
+  width: 240rpx;
+  height: 240rpx;
+  margin-right: 0;
+  background: #f8f8f8;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.add-icon {
+  font-size: 60rpx;
+  color: #999;
+}
+
+/* 视频相关样式 */
+.no-video {
+  width: 100%;
+  height: 350rpx;
+  background: #f8f8f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}
+
+/* 视频编辑按钮 */
+.edit-video-btn {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #4CAF50;
+  padding: 6rpx 20rpx;
+  border: 1px solid #4CAF50;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
+  background: #fff;
+}
+
+/* 统一操作按钮样式 */
+.operation-btn {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #87CEEB;
+  padding: 6rpx 20rpx;
+  border: 1px solid #87CEEB;
+  border-radius: 24rpx;
+  background: #fff;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+/* 删除旧的按钮样式 */
+.link-btn,
+.edit-btn,
+.edit-main-image-btn,
+.edit-sub-images-btn,
+.edit-video-btn {
+  display: none;
+}
+
+/* 删除按钮保持特殊样式 */
+.delete-btn {
+  background: #f44336;
+  color: #fff;
+  border: none;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}

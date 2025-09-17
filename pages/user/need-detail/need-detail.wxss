@@ -1,0 +1,249 @@
+/* pages/user/need-detail/need-detail.wxss */
+.input-tip {
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 8rpx;
+  margin-left: 16rpx;
+}
+
+.comment-input {
+  font-size: 40rpx;
+  color: #222;
+  background: #f7f7f7;
+  border-radius: 32rpx;
+  padding: 18rpx 24rpx;
+  border: none;
+  outline: none;
+}
+.page-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #fff;
+}
+.detail-container {
+  /* 去除 min-height: 100vh; */
+  padding: 0 0 10rpx 0;
+}
+.list-item {
+  margin: 24rpx 16rpx 12rpx 16rpx;
+  padding: 24rpx 16rpx 12rpx 16rpx;
+}
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 18rpx;
+}
+.header-info {
+  display: flex;
+  flex-direction: column;
+}
+.nickname {
+  font-size: 32rpx;
+  color: #222;
+  font-weight: bold;
+}
+.time {
+  font-size: 24rpx;
+  color: #888;
+}
+.content {
+  font-size: 32rpx;
+  color: #222;
+  margin-bottom: 18rpx;
+  word-break: break-all;
+}
+.single-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 16rpx;
+  object-fit: cover;
+  margin-bottom: 20rpx;
+}
+.images {
+  margin-bottom: 18rpx;
+}
+.item-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 8rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+/* 评论区样式 */
+.comment-section {
+  padding: 0 16rpx 20rpx 16rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.comment-header {
+  color: #222;
+  font-size: 28rpx;
+  margin: 32rpx 0 18rpx 0;
+  font-weight: bold;
+}
+.comment-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 200rpx;
+  background: #fff;
+}
+.no-comment-tip {
+  color: #999;
+  text-align: center;
+  margin: auto 0;
+  width: 100%;
+  font-size: 28rpx;
+}
+.comment-item, .reply-item, .reply-item-third {
+  color: #222;
+}
+.comment-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+.reply-list, .reply-list-third {
+  margin-left: 60rpx;
+  border-left: 2rpx solid #f0f0f0;
+  padding-left: 16rpx;
+}
+.reply-btn {
+  color: #007aff;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  display: inline-block;
+}
+.quick-comment-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2001;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10rpx 0 10rpx 0;
+  overflow-x: auto;
+  margin-bottom: 0;
+  box-shadow: 0 -2rpx 8rpx rgba(0,0,0,0.08);
+}
+.quick-comment-item {
+  background: #fff;
+  color: #007aff;
+  border-radius: 24rpx;
+  padding: 10rpx 28rpx;
+  margin-right: 18rpx;
+  font-size: 30rpx;
+  white-space: nowrap;
+  border: 1rpx solid #007aff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);
+  transition: background 0.2s, color 0.2s;
+}
+.quick-comment-item:active {
+  background: #007aff;
+  color: #fff;
+}
+.comment-input-bar {
+  display: flex;
+  padding: 30rpx;
+  border-top: 1rpx solid #eee;
+  background: #fff;
+}
+.comment-input {
+  flex: 1;
+  border: none;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 10rpx;
+  font-size: 35rpx;
+}
+.reply-modal-mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 2999;
+}
+.reply-modal-bar-fix {
+  z-index: 3000;
+}
+.comment-user {
+  font-weight: bold;
+  margin-right: 10rpx;
+  color: #fff;
+}
+.comment-time {
+  color: #aaa;
+  font-size: 22rpx;
+  margin-left: 10rpx;
+}
+.comment-content {
+  color: #eee;
+  font-size: 28rpx;
+  margin: 6rpx 0 0 0;
+}
+.detail-container,
+.comment-section,
+.list-item {
+  background: #fff;
+  color: #222;
+}
+.comment-header,
+.comment-user,
+.comment-content,
+.nickname,
+.time {
+  color: #222;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.like-icon, .comment-icon, .share-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: block;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 8rpx;
+}
+.share-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}

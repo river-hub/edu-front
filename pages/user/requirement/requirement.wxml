@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 搜索栏 -->
+<view class="choice_all">
+  <view class="{{addressShow?'address_action':'address'}}" bind:tap="addressShow">
+      {{getAddress?'当前位置：':'默认位置：'}}{{addressDetail}}
+</view>
+  <!-- <view class="search-bar">
+    <view class="search-input-container">
+      <input placeholder="请输入物品名称" bindinput="onSearchInput" value="{{searchKeyword}}" />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+  </view> -->
+  <view class="choice_container">
+      <!-- <picker range="{{types}}" value="{{type}}" bindchange="pickerChange">
+        <view>{{types[type]}} ></view>
+      </picker> -->
+      <view class="child {{type==index?'child_action':''}}" data-index="{{index}}"  bind:tap="pickerChange"  wx:for="{{types}}" wx:key="index"  >
+        <image style="height: 8vw;width: 8vw;"  src="{{item.image}}" mode="aspectFill" />
+        <view >{{item.name}}</view>
+      </view>
+
+</view>
+
+  <view class="choice">
+    
+    <view class="buttonChange_button">
+    <!-- <view wx:if="{{action=='1'}}" data-action="1" bind:tap="changeButton" class="buttonChangeItem {{action=='1'?'buttonActionLeft':'buttonNotAction'}}">最新发布</view> -->
+    <view  data-action="0" bind:tap="changeButton" class="buttonChangeItem_button {{action=='0'?'buttonChangeItem_button_action':''}}">最新</view>
+    <!-- <view wx:else="{{action=='2'}}" data-action="2" bind:tap="changeButton" class="buttonChangeItem {{action=='2'?'buttonActionRight':'buttonNotAction'}}">最近距离</view> -->
+    <view  data-action="1" bind:tap="changeButton" class="buttonChangeItem_button {{action=='1'?'buttonChangeItem_button_action':''}}">附近</view>
+  </view>
+    
+  </view>
+
+
+</view >
+
+<view style="height: 62vh;">
+  <!-- 内容区域 -->
+  <scroll-view scroll-y enable-flex="true" class="content-area" bindscrolltolower="onReachBottom" refresher-enabled="{{true}}" refresher-triggered="{{isRefreshing}}" bindrefresherrefresh="onPullDownRefresh" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <!-- 商品列表 -->
+    <view class="product-list">
+      <block wx:for="{{productList}}" wx:key="uniqueKey">
+        <view class="product-item" bindtap="onProductTap" data-id="{{item.id}}">
+          <image src="{{item.mediaUrl}}" mode="aspectFill" />
+          <text class="product-name">{{item.name}}({{item.price}}元)</text>
+          <!-- <text class="producer">价格:{{item.price}}元</text> -->
+          <text wx:if="{{action=='1'}}" class="producer">{{item.address}}</text>
+          <text wx:if="{{action=='0'}}" class="producer">{{item.updateTime}}</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 加载提示 -->
+    <view class="bottom-tips">
+      <view wx:if="{{isLoading}}" class="loading">加载中...</view>
+      <view wx:if="{{!hasMore && productList.length > 0}}" class="no-more">没有更多数据了~</view>
+      <view wx:if="{{!hasMore && productList.length === 0}}" class="no-data">暂无数据</view>
+    </view>
+  </scroll-view>
+</view>
+</view>

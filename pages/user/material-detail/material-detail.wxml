@@ -1,0 +1,106 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{sellOrCrollect==="sell"? "出售物品":"求购物品"}}</text>
+  </view>
+
+  <view class="content">
+    <view class="basic-info">
+      <view class="info-row">
+        <text class="section-title">物品名：</text>
+        <text class="info-value">{{materialInfo.name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="section-title">类型：</text>
+        <text class="info-value">{{materialInfo.type}}</text>
+      </view>
+    </view>
+    <view class="info-section">
+
+
+      <view class="info-group">
+        <text class="group-title">物品详情</text>
+        <view class="info-item">
+          <text class="label">地址：</text>
+          <text class="value">{{materialInfo.address}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">价格：</text>
+          <text class="value">{{materialInfo.price}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">时间：</text>
+          <text class="value">{{materialInfo.createTime}}</text>
+        </view>
+        <view  class="info-item">
+          <text class="label">备注：</text>
+          <text class="value">{{materialInfo.note!=""?materialInfo.note:'无'}}</text>
+        </view>
+
+      </view>
+
+      <view class="info-group" >
+
+      <text class="group-title">联系人信息</text>
+      <!--
+      <view class="info-item">
+        <text class="label">用户名：</text>
+        <text class="value">{{materialInfo.userName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">用户地址：</text>
+        <text class="value">{{materialInfo.userAddress}}</text>
+      </view>
+      -->
+      <view class="info-item">
+        <text class="value">若需要,请聊天。</text>
+        <button class="message"  bindtap="{{'startConversation'}}">聊一聊</button>
+      </view>
+    </view>
+    <!--
+    <view class="info-group" wx:else="{{!isAdmin}}">
+      <text class="group-title">委托人信息</text>
+      <text>未登录，不显示联系人信息，请先登录</text>
+    </view>
+    -->
+
+
+    </view>
+
+    <view class="media-section">
+        <text class="section-title">图片展示</text>
+        <swiper class="swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+          <block wx:for="{{imageList}}" wx:key="id">
+            <swiper-item>
+              <image src="{{baseUrl}}/{{item.mediaUrl}}" mode="aspectFit" class="slide-image"/>
+            </swiper-item>
+          </block>
+        </swiper>
+  
+        <view class="video-section">
+          <button class="video-btn" bindtap="{{videoUrl ? 'showVideo' : ''}}">
+            <text class="video-text">{{videoUrl ? '查看视频介绍' : '暂无视频'}}</text>
+          </button>
+        </view>
+      </view>
+  </view>
+
+  <!-- 视频播放弹窗 -->
+  <view class="video-modal" wx:if="{{showVideoModal}}" catchtap="hideVideo">
+    <view class="video-container" catchtap="catchTapVideo">
+      <video 
+        id="myVideo"
+        src="{{videoUrl}}" 
+        autoplay="{{true}}" 
+        show-center-play-btn="{{true}}"
+        show-fullscreen-btn="{{true}}"
+        enable-progress-gesture="{{true}}"
+        direction="{{90}}"
+        object-fit="contain"
+        controls="{{true}}"
+        bindenterfullscreen="onFullScreenChange"
+        bindexitfullscreen="onFullScreenChange"
+      ></video>
+      <view class="close-btn" catchtap="hideVideo">关闭</view>
+    </view>
+  </view>
+</view> 

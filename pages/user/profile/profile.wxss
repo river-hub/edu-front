@@ -1,0 +1,401 @@
+.container {
+  padding: 0;
+  width: 100%;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-bottom: 124rpx;
+  box-sizing: border-box;
+}
+.agreement-section {
+  margin: 20rpx 0 30rpx;
+  padding: 0 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.agreement-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.agreement-label {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+  flex-wrap: wrap;
+}
+.agreement-link {
+  color: #07c160;
+  display: inline;
+}
+.login-section {
+  width: 100%;
+  height: 400rpx;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.circle-container {
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  background-color: #87CEEB;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.login-btn {
+  width: 280rpx !important;
+  height: 280rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background-color: #87CEEB !important;
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  line-height: normal !important;
+}
+
+.login-text {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  padding: 20rpx;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn.admin {
+  background-color: #4CAF50;
+  color: #ffffff;
+}
+
+.login-btn.user {
+  background-color: #ffffff;
+  color: #4CAF50;
+  border: 2rpx solid #4CAF50;
+}
+
+.function-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    flex: 1;
+    padding-bottom: 40rpx;
+}
+
+.function-item {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.function-button {
+  width: 100%;
+  height: 100rpx;
+  padding: 0 30rpx;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 32rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.arrow {
+  color: #999;
+  font-size: 32rpx;
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotate {
+  transform: rotate(90deg);
+}
+
+/* 管理员视图样式 */
+/* 基本信息卡片样式 */
+.info-card {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #eee;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20rpx 0;
+}
+
+.edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+  padding-right: 20rpx;
+}
+
+.operation-btn {
+  color: #87CEEB;
+  font-size: 28rpx;
+  padding: 10rpx 30rpx;
+  border: 1px solid #87CEEB;
+  border-radius: 30rpx;
+  margin-left: 20rpx;
+}
+
+.cancel-btn {
+  color: #999;
+  border-color: #999;
+}
+
+.card-content {
+  padding: 20rpx 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+}
+
+.avatar-container {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-preview {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background-color: #eee;
+}
+
+.edit-avatar-text {
+  font-size: 28rpx;
+  color: #87CEEB;
+  margin-right: 10rpx;
+}
+
+.edit-text-button {
+  font-size: 28rpx;
+  color: #87CEEB;
+  margin-left: 10rpx;
+}
+
+.label {
+  color: #666;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  color: #333;
+  flex: 1;
+}
+
+.nickname-value {
+  flex: 1;
+}
+
+.input {
+  width: 300rpx;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 10rpx;
+  font-size: 28rpx;
+}
+
+.unit {
+  margin-left: 10rpx;
+  color: #666;
+}
+
+/* 药材列表样式 */
+.material-card {
+  background: #fff;
+  padding: 20rpx;
+  border-top: 1rpx solid #eee;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 40rpx;
+}
+
+.material-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  padding: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 600rpx;
+  overflow-y: auto;
+  min-height: 200rpx;
+  position: relative;
+}
+
+.material-list::-webkit-scrollbar {
+  width: 6rpx;
+  background-color: #f5f5f5;
+}
+
+.material-list::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3rpx;
+}
+
+.material-item {
+  background: #f8f8f8;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  width: 100%;
+  height: 240rpx;
+  box-sizing: border-box;
+}
+
+.material-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.material-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.title-count {
+  display: flex;
+  align-items: center;
+}
+
+.count-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+/* 授权弹窗样式 */
+.auth-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.auth-modal-content {
+  background-color: #fff;
+  width: 100%;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 40rpx;
+  position: relative;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.auth-modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.auth-modal-desc {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.auth-btn {
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  margin: 0 auto;
+  width: 80%;
+}
+
+.auth-modal-close {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 40rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logout-btn {
+  color: #333333;
+}
+
+/* 添加空状态样式 */
+.empty-state {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+.empty-text {
+  color: #999;
+  font-size: 28rpx;
+  text-align: center;
+}

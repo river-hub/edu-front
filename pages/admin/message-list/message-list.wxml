@@ -1,0 +1,64 @@
+<!--pages/admin/message-list/message-list.wxml-->
+<view class="container">
+    <!-- 未登录状态 -->
+    <view class="login-tip" wx:if="{{!isLoggedIn}}">
+        <view class="tip-content">
+            <text class="tip-text">此功能需要登录</text>
+            <text class="tip-sub-text">请至个人中心页面登录</text>
+            <button class="login-btn" bindtap="goToLogin">去登录</button>
+        </view>
+    </view>
+
+    <!-- 已登录状态 -->
+    <block wx:else>
+        <scroll-view scroll-y class="message-list" scroll-top="{{scrollTop}}">
+            <!-- 消息列表 -->
+            <block wx:if="{{messagesList.length > 0}}">
+                <block wx:for="{{messagesList}}" wx:key="id">
+                    <view class="message-item-wrapper"
+                          bindtouchstart="onTouchStart"
+                          bindtouchmove="onTouchMove"
+                          bindtouchend="onTouchEnd"
+                          data-index="{{index}}">
+                        <view class="message-item {{item.isTop ? 'top-message' : ''}}" style="transform: translateX({{item.offsetX || 0}}px);" bindtap="onMessageTap" data-id="{{item.id}}" data-productid="{{item.productId}}" data-index="{{index}}">
+                            <view wx:if="{{item.isTop}}" class="top-flag">
+                              <view class="top-bar"></view>
+                              <text class="top-label">置顶</text>
+                            </view>
+                            <view class="avatar-container">
+                                <image class="avatar" 
+                                       src="{{item.image}}" 
+                                       mode="aspectFill"
+                                       binderror="onImageError"
+                                       data-index="{{index}}"
+                                       lazy-load></image>
+                                <view class="unread-badge" wx:if="{{item.unreadCount > 0}}">
+                                    <text>{{item.unreadCount}}</text>
+                                </view>
+                            </view>
+                            <view class="message-info">
+                                <text class="nickname">{{item.name}}</text>
+                                <text class="last-message">{{item.lastMessage}}</text>
+                            </view>
+                            <text class="time">{{item.lastMessageTime}}</text>
+                        </view>
+                        <view class="swipe-actions">
+                            <button class="btn-top" bindtap="onTopTap" data-index="{{index}}">{{item.isTop ? '取消置顶' : '置顶'}}</button>
+                            <button class="btn-delete" bindtap="onDeleteTap" data-index="{{index}}">删除</button>
+                        </view>
+                    </view>
+                </block>
+            </block>
+            
+            <!-- 空消息提示 -->
+            <view class="empty-tip" wx:if="{{messagesList.length === 0 && !isLoading}}">
+                <text class="empty-text">暂无消息</text>
+            </view>
+
+            <!-- 加载更多提示 -->
+            <view class="load-more" wx:if="{{messagesList.length > 0}}">
+                <text class="load-more-text">没有更多消息了~</text>
+            </view>
+        </scroll-view>
+    </block>
+</view>

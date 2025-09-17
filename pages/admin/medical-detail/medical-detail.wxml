@@ -1,0 +1,138 @@
+<!--pages/admin/medical-detail/medical-detail.wxml-->
+<view class="container" wx:if="{{materialInfo}}">
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <view class="info-item">
+      <text class="label">物品名：</text>
+      <text class="value">{{materialInfo.name}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">委托者：</text>
+      <text class="value">{{materialInfo.userName}}</text>
+    </view>
+    <!-- <view class="info-item">
+      <text class="label">生产基地概况：</text>
+      <text class="value">{{materialInfo.baseType}} - {{materialInfo.area}}亩（{{materialInfo.name}}药材面积）</text>
+    </view> -->
+    <view class="info-item">
+      <text class="label">地址：</text>
+      <text class="value">{{materialInfo.address}}</text>
+      <view class="operation-btn" bindtap="goToTraceInfo">更改信息</view>
+    </view>
+  </view>
+
+  <!-- 主图展示 -->
+  <view class="image-section">
+    <view class="section-header">
+      <text class="section-title">主图展示：</text>
+      <view class="operation-btn" bindtap="handleEditMainImage">修改主图</view>
+    </view>
+    <view class="main-image-container">
+      <image 
+        wx:if="{{mainImage}}"
+        src="{{mainImage}}"
+        mode="aspectFit"
+        class="main-image"
+        bindtap="previewImage"
+        data-url="{{mainImage}}"
+      />
+      <view wx:else class="no-image">暂无主图</view>
+    </view>
+  </view>
+
+  <!-- 副图展示 -->
+  <view class="sub-image-section">
+    <view class="section-header">
+      <text class="section-title">副图（最多4张）：</text>
+      <view class="operation-btn" bindtap="toggleEditSubImages">
+        {{isEditingSubImages ? '完成' : '修改副图'}}
+      </view>
+    </view>
+    <scroll-view class="sub-images-scroll" scroll-x="true">
+      <view class="sub-images-container">
+        <block wx:if="{{isEditingSubImages}}">
+          <!-- 现有图片（带删除按钮） -->
+          <view class="sub-image-wrapper" wx:for="{{subImages}}" wx:key="index" wx:if="{{index < 4}}">
+            <image 
+              src="{{item}}"
+              mode="aspectFill"
+              class="sub-image"
+            />
+            <view class="delete-icon" catchtap="handleDeleteSubImage" data-index="{{index}}">×</view>
+          </view>
+          <!-- 添加图片按钮 -->
+          <view class="add-image-btn" wx:if="{{subImages.length < 4}}" bindtap="handleAddSubImage">
+            <text class="add-icon">+</text>
+          </view>
+        </block>
+        <block wx:else>
+          <!-- 非编辑模式下显示图片 -->
+          <image 
+            wx:for="{{subImages}}"
+            wx:key="index"
+            wx:if="{{index < 4}}"
+            src="{{item}}"
+            mode="aspectFill"
+            class="sub-image"
+            bindtap="previewImage"
+            data-url="{{item}}"
+          />
+          <!-- 非编辑模式下也显示加号按钮 -->
+          <view class="add-image-btn" wx:if="{{subImages.length < 4}}" bindtap="handleAddSubImage">
+            <text class="add-icon">+</text>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 视频展示 -->
+  <view class="video-section">
+    <view class="section-header">
+      <text class="section-title">视频（1个）：</text>
+      <block wx:if="{{videoUrl}}">
+        <view class="operation-btn" bindtap="handleEditVideo">修改视频</view>
+      </block>
+      <block wx:else>
+        <view class="operation-btn" bindtap="handleUploadVideo">上传视频</view>
+      </block>
+    </view>
+    <block wx:if="{{videoUrl}}">
+      <view class="video-preview" bindtap="showVideo">
+        <view class="video-placeholder">
+          <view class="play-icon"></view>
+          <text>点击查看种植过程视频</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="no-video">暂无视频</view>
+    </block>
+  </view>
+
+  <!-- 视频播放弹窗 -->
+  <view class="video-modal" wx:if="{{showVideoModal}}" catchtap="hideVideo">
+    <view class="video-container" catchtap="catchTapVideo">
+      <video 
+        class="video"
+        id="myVideo"
+        src="{{videoUrl}}"
+        autoplay="{{true}}"
+        show-center-play-btn="{{true}}"
+        show-fullscreen-btn="{{true}}"
+        enable-progress-gesture="{{true}}"
+        direction="{{90}}"
+        object-fit="contain"
+        controls="{{true}}"
+        bindenterfullscreen="onFullScreenChange"
+        bindexitfullscreen="onFullScreenChange"
+      ></video>
+      <view class="close-btn" catchtap="hideVideo">关闭</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn delete-btn" bindtap="handleDeleteMaterial">删除该商品</button>
+  </view>
+</view>

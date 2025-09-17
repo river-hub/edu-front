@@ -1,0 +1,70 @@
+{
+    "pages": [
+        "pages/user/need/need",
+        "pages/user/overview/overview",
+        "pages/user/profile/profile",
+        "pages/user/material-detail/material-detail",
+        "pages/user/requirement/requirement",
+        "pages/admin/requirement-add/requirement-add",
+        "pages/admin/medical-detail/medical-detail",
+        "pages/admin/medical-add/medical-add",
+        "pages/agreement/privacyPolicy/privacyPolicy",
+        "pages/agreement/userAgreement/userAgreement",
+        "pages/admin/conversation/conversation",
+        "pages/admin/message-list/message-list",
+        "pages/admin/issue-view/issue-view",
+        "pages/admin/issue-goods/issue-goods",
+        "pages/admin/issue-goods-view/issue-goods-view",
+        "pages/admin/issue-need-view/issue-need-view",
+        "pages/admin/issue-need-detail/issue-need-detail",
+        "pages/user/need-detail/need-detail"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTitleText": "学习",
+        "navigationBarTextStyle": "black"
+    },
+    "tabBar": {
+        "color": "#000000",
+        "selectedColor": "#1296db",
+        "list": [
+            {
+                "pagePath": "pages/user/need/need",
+                "text": "学习",
+                "iconPath": "images/manage.png",
+                "selectedIconPath": "images/manage-selected.png"
+            },
+     
+            {
+                "pagePath": "pages/admin/message-list/message-list",
+                "text": "消息",
+                "iconPath": "images/message.png",
+                "selectedIconPath": "images/message-selected.png"
+            },
+            {
+                "pagePath": "pages/user/profile/profile",
+                "text": "个人中心",
+                "iconPath": "images/my.png",
+                "selectedIconPath": "images/my-selected.png"
+            }
+        ]
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "networkTimeout": {
+        "request": 10000,
+        "downloadFile": 10000
+    },
+    "permission": {
+        "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+        }
+    },
+    "requiredPrivateInfos": [
+        "getLocation"
+    ],
+    "useExtendedLib": {
+        "weui": true
+    }
+}

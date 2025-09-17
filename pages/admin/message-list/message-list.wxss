@@ -1,0 +1,253 @@
+/* pages/admin/message-list/message-list.wxss */
+.container {
+    height: 100vh;
+    background-color: #f5f5f5;
+}
+
+/* 登录提示样式 */
+.login-tip {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+}
+
+.tip-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+.tip-text {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tip-sub-text {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.login-btn {
+    background-color: #07c160;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px 24px;
+    border-radius: 4px;
+    border: none;
+}
+
+/* 消息列表样式 */
+.message-list {
+    height: 100vh;
+    background-color: #f5f5f5;
+}
+
+/* 空消息提示样式 */
+.empty-tip {
+    padding: 30px;
+    text-align: center;
+}
+
+.empty-text {
+    font-size: 14px;
+    color: #999;
+}
+
+/* 加载更多提示样式 */
+.load-more {
+    padding: 15px;
+    text-align: center;
+}
+
+.load-more-text {
+    font-size: 12px;
+    color: #999;
+}
+
+.message-item-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    width: 100%;
+    height: 70px;
+}
+
+.message-item {
+    transition: transform 0.2s;
+    z-index: 2;
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    display: flex;
+    padding: 5px 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+    height: 70px;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.avatar-container {
+    margin-right: 12px;
+    position: relative;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background-color: #e0e0e0;
+}
+
+.message-content {
+    /* flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; */
+}
+
+.message-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+.message-header {
+    /* display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px; */
+}
+
+.time-and-badge-container {
+    /* display: flex;
+    flex-direction: column;
+    align-items: flex-end; */
+}
+
+.nickname {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.time {
+    font-size: 12px;
+    color: #999;
+    /* margin-right: 8px; */
+}
+
+.message-footer {
+    /* display: flex;
+    align-items: center;
+    margin-top: 4px; */
+}
+
+.last-message {
+    font-size: 14px;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+/* 未读消息红点样式 */
+.unread-badge {
+    background-color: #ff4e22;
+    color: #fff;
+    font-size: 9px;
+    min-width: 20px;
+    height: 18px;
+    line-height: 16px;
+    border-radius: 15px;
+    text-align: center;
+    position: absolute;
+    top: -2px;
+    right: -3px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    /* margin-top: 4px; */
+}
+
+.swipe-actions {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    display: flex;
+    height: 70px;
+    z-index: 1;
+    pointer-events: none;
+    width: 90px;
+}
+
+.btn-top, .btn-delete {
+    pointer-events: auto;
+    text-align: center;
+    line-height: 70px;
+    padding: 0;
+}
+
+.btn-top {
+    width: 45px;
+    background: #198cff;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    height: 100%;
+    font-size: 13px;
+}
+
+.btn-delete {
+    width: 45px;
+    background: #ff4e22;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    height: 100%;
+    font-size: 13px;
+}
+
+.top-message {
+    background: #eaf4ff;
+    position: relative;
+}
+
+.top-flag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    z-index: 2;
+}
+
+.top-bar {
+    width: 6px;
+    height: 40px;
+    background: #198cff;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+.top-label {
+    color: #198cff;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.message-tap-mask {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    z-index: 10;
+    background: transparent;
+}

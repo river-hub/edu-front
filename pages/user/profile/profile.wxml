@@ -1,0 +1,123 @@
+<view class="container">
+  <!-- 非管理员页面 -->
+  <block wx:if="{{!isAdmin}}">
+    <view class="login-section">
+      <view class="circle-container">
+        <button class="login-btn" bindtap="showAuthModal">登录</button>
+      </view>
+    </view>
+    <view class="function-section">
+      <view class="function-item" bindtap="handleUnauthorized">
+        <view class="function-button">
+          <text>用户信息</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+      <view class="function-item" bindtap="handleUnauthorized">
+        <view class="function-button">
+          <text>我的发布</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+      <view class="function-item" bindtap="handleUnauthorized">
+        <view class="function-button">
+          <text>发布</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 管理员页面 -->
+  <block wx:else>
+    <view class="login-section">
+      <view class="circle-container">
+        <text class="login-text">{{adminInfo.name}}</text>
+      </view>
+    </view>
+    
+    <view class="function-section">
+      <!-- 基本信息部分 -->
+      <view class="function-item">
+        <view class="function-button" bindtap="toggleBaseInfo">
+          <text>用户信息</text>
+          <text class="arrow {{showBaseInfo ? 'rotate' : ''}}">></text>
+        </view>
+        <block wx:if="{{showBaseInfo}}">
+          <view class="info-card">
+            <view class="card-content">
+              <view class="info-item">
+                <text class="label">用户头像：</text>
+                <view class="value avatar-container">
+                  <image class="avatar-preview" src="{{adminInfo.image}}" mode="aspectFill" bindtap="chooseAvatar"></image>
+                  <text class="edit-avatar-text" bindtap="chooseAvatar">点击修改头像</text>
+                </view>
+              </view>
+              <view class="info-item nickname-item">
+                <text class="label">用户昵称：</text>
+                <block wx:if="{{isEditingNickname}}">
+                  <input class="input nickname-input" type="text" value="{{tempNickname}}" bindinput="onNicknameInput" placeholder="请输入昵称"/>
+                  <text class="edit-text-button" bindtap="saveNickname">保存</text>
+                </block>
+                <block wx:else>
+                  <text class="value nickname-value">{{adminInfo.name}}</text>
+                  <text class="edit-text-button" bindtap="toggleEditNickname">点击修改昵称</text>
+                </block>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!-- 我的发布部分 -->
+
+      
+      <view class="function-item">
+        <view class="function-button" bindtap="goToIssueGoods">
+          <text>发布</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+
+      <view class="function-item">
+          <view class="function-button" bindtap="goToIssue">
+          <view class="title-count">
+            <text>我的发布</text>
+          </view>
+          <text class="arrow {{showMaterialList ? 'rotate' : ''}}">></text>
+        </view>
+      </view>
+  
+      <!-- 退出登录按钮 -->
+      <view class="function-item">
+        <view class="function-button logout-btn" bindtap="logout">
+          <text>退出登录</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 授权弹窗 -->
+  <view class="auth-modal" wx:if="{{ showAuthModal }}">
+    <view class="auth-modal-content">
+      <view class="auth-modal-title">微信授权</view>
+      <view class="agreement-section">
+        <button class="auth-btn" open-type="{{ isAgreed ? 'getPhoneNumber' : '' }}" bindgetphonenumber="getPhoneNumber" bindtap="handleAuthClick">手机号授权</button>
+        <view class="agreement-row">
+          <checkbox-group bindchange="handleAgreementChange">
+            <label class="agreement-label">
+              <checkbox value="agreed" checked="{{ isAgreed }}" />
+              <text>请阅读并同意</text>
+              <text class="agreement-link" bindtap="goToUserAgreement">《用户协议》</text>
+              <text>和</text>
+              <text class="agreement-link" bindtap="goToPrivacyPolicy">《隐私政策》</text>
+            </label>
+          </checkbox-group>
+          
+        </view>
+        <view class="agreement-label">未注册用户登录默认为注册</view>
+      </view>
+      <view class="auth-modal-close" bindtap="hideAuthModal">×</view>
+    </view>
+  </view>
+</view>
